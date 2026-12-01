@@ -1,0 +1,26 @@
+[Unit]
+Description=FinScope Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=finscope
+Group=finscope
+WorkingDirectory=/opt/finscope
+EnvironmentFile=/etc/finscope.env
+Environment=FINSCOPE_ENABLE_MOEX=0
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/finscope/.venv/bin/python /opt/finscope/main.py
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/finscope
+
+[Install]
+WantedBy=multi-user.target

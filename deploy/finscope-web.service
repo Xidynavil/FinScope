@@ -1,0 +1,25 @@
+[Unit]
+Description=FinScope Mini App API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=finscope
+Group=finscope
+WorkingDirectory=/opt/finscope
+EnvironmentFile=/etc/finscope.env
+Environment=PYTHONUNBUFFERED=1
+Environment=FINSCOPE_ENABLE_MOEX=0
+ExecStart=/opt/finscope/.venv/bin/python -m app.web --host 127.0.0.1 --port 8080
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/finscope
+
+[Install]
+WantedBy=multi-user.target
